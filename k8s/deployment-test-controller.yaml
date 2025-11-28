@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-controller
+  namespace: insider-tests
+  labels:
+    app: insider-tests
+    component: test-controller
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: insider-tests
+      component: test-controller
+  template:
+    metadata:
+      labels:
+        app: insider-tests
+        component: test-controller
+    spec:
+      containers:
+        - name: test-controller
+          image: tunakayhan/insider-test-controller:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: RUN_MODE
+              value: "remote"
+            - name: SELENIUM_REMOTE_URL
+              value: "http://chrome-node-service:4444/wd/hub"
+            - name: BASE_URL
+              value: "https://useinsider.com"
+            - name: HEADLESS
+              value: "true"
+            - name: WAIT_TIMEOUT
+              value: "20"
+            - name: PYTHONPATH
+              value: "/app"

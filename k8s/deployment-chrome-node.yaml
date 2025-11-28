@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chrome-node
+  namespace: insider-tests
+  labels:
+    app: insider-tests
+    component: chrome-node
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: insider-tests
+      component: chrome-node
+  template:
+    metadata:
+      labels:
+        app: insider-tests
+        component: chrome-node
+    spec:
+      containers:
+        - name: chrome-node
+          image: tunakayhan/insider-chrome-node:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 4444
+              name: webdriver
+          env:
+            - name: SE_NODE_MAX_SESSIONS
+              value: "1"
+            - name: SE_NODE_OVERRIDE_MAX_SESSIONS
+              value: "true"

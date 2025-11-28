@@ -1,0 +1,6 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: insider-tests
+  labels:
+    app: insider-tests
